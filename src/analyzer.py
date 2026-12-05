@@ -1,0 +1,80 @@
+# This is a context manager
+
+logs = []
+
+# Read and parse network logs
+with open ("data/network_logs.txt","r") as f:
+    for line in f:
+        logs.append(line.split())
+        print(line.split())
+
+# Append the logs in a list
+print()
+print("The New LOGS IN A LIST: ")
+
+for evy in logs:
+    print(evy)
+
+# Extract the source IP and protocol
+print()
+print("ECTRACTING SOURCE IP AND PROTOCO: ")
+tcp = 0
+udp = 0
+icmp = 0
+total =  {"TCP":0,"UDP":0,"ICMP":0}
+
+for log in logs:
+    if (log[2] == "TCP"):
+        total["TCP"] += 1
+    elif (log[2]=="UDP"):
+        total["UDP"]+=1
+      
+    elif (log[2]=="ICMP"):
+        total["ICMP"]+=1
+        
+
+
+for key,value in total.items():
+   print(key, value)
+
+
+# Find the occurances of the source ip addresses
+print()
+print("FINDING THE OCCURANCES OF THE IP ADDRESS: ")
+ip_count = {}
+
+for log in logs:
+    ip = log[0]
+
+    if ip in ip_count:
+        ip_count[ip] += 1
+    else:
+        ip_count[ip] = 1
+
+for evry,count in ip_count.items():
+    print(evry, count)
+
+# get the most used frequency using the dictionary:
+print()
+print("MOST USED IP ADDRESS: ")
+top_ip = None
+highest_count = 0
+
+for ip, count in ip_count.items():
+    if (count > highest_count):
+            highest_count = count
+            top_ip = ip
+
+print("Most Frequent IP: ", top_ip)
+print("Occurances: ", highest_count)
+
+# Detect the high trafic ip
+
+sus = []
+
+print()
+print("CHEKING SUSPICIOUS IP ADDRESS: ")
+for ip, count in ip_count.items():
+    if(count > 2):
+        print("Suspicious IP: ", ip)
+        sus.append(ip)
