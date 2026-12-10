@@ -78,3 +78,42 @@ for ip, count in ip_count.items():
     if(count > 2):
         print("Suspicious IP: ", ip)
         sus.append(ip)
+
+
+# 7. Protocol analysis per IP
+
+protocol_count = {}
+
+for log in logs:
+    ip = log[0]
+    protocol = log[2]
+
+    # Check if IP already exists
+    if ip not in protocol_count:
+        protocol_count[ip] = {}
+
+    # Check if protocol already exists for this IP
+    if protocol in protocol_count[ip]:
+        protocol_count[ip][protocol] += 1
+    else:
+        protocol_count[ip][protocol] = 1
+
+# Display results
+for ip, protocols in protocol_count.items():
+    print("\nIP Address:", ip)
+
+    for protocol, count in protocols.items():
+        print(protocol, ":", count)
+
+
+# 8: Protocol based suspicious ip address
+suspicious_protocols_ips = []
+
+for ip,protocol in protocol_count.items():
+    if ("ICMP" in protocol_count[ip]):
+        if (protocol_count[ip]["ICMP"] > 0 ):
+            suspicious_protocols_ips.append(ip)
+
+print("Suspicious IPs: ")
+for ip in suspicious_protocols_ips:
+    print(ip)
