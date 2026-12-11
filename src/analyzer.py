@@ -117,3 +117,19 @@ for ip,protocol in protocol_count.items():
 print("Suspicious IPs: ")
 for ip in suspicious_protocols_ips:
     print(ip)
+
+
+# step 8: Combining suspicious indicators
+
+suspicious_ips = []
+
+for ip in sus:
+    suspicious_ips.append(ip)
+
+for ip in suspicious_protocols_ips:
+    if ip not in suspicious_ips:
+        suspicious_ips.append(ip)
+
+print("Combined suspicious ips: ")
+for susp_ips in suspicious_ips:
+    print(susp_ips)
