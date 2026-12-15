@@ -133,3 +133,18 @@ for ip in suspicious_protocols_ips:
 print("Combined suspicious ips: ")
 for susp_ips in suspicious_ips:
     print(susp_ips)
+
+
+# step:10 Build a threat classification system 
+
+threat_levels = {}
+for ip in suspicious_ips:
+    if ip in sus:
+        if ip in suspicious_protocols_ips:
+            threat_levels[ip] = "High"
+            
+        else:
+           threat_levels[ip] = "Medium"
+
+for ip,level in threat_levels.items():
+    print(ip, level)
